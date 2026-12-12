@@ -1,6 +1,14 @@
 
 # Thanjavur Restaurant Recommendation System
 
+🚀 **Live Demo:** https://thanjavur-restaurant-ds.onrender.com/
+
+💻 **GitHub Repository:** https://github.com/Maheshwar05/Thanjavur-Restaurant-DS
+
+A Data Science project built using Python, Flask and Machine Learning.
+
+# Thanjavur Restaurant Recommendation System
+
 ## Project Overview
 A Python-based restaurant recommendation system that suggests similar restaurants based on cuisine, cost, rating, specialty, and location.
 
