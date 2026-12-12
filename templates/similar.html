@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Similar to {{ selected.name }}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel narrow">
+                <h2>Restaurants similar to {{ selected.name }}</h2>
+                <div class="picked">
+                    <b>{{ selected.name }}</b><br/>
+                    {{ selected.cuisine }}{% if selected.diet %} ({{ selected.diet }}){% endif %} | {{ selected.area }} | Rs {{ selected.cost|int }} for two | Rating {{ selected.rating }}
+                    {% if selected.specialty %}<br/>Known for: {{ selected.specialty }}{% endif %}
+                </div>
+
+                {% for n in notes %}<div class="alert alert-info">{{ n }}</div>{% endfor %}
+
+                {% for m in matches %}
+                <div class="match">
+                    <div class="score">
+                        <div class="pct">{{ m.score }}%</div>
+                        <div class="label">match</div>
+                    </div>
+                    <div>
+                        <h3>{{ m.name }}</h3>
+                        <div class="meta">{{ m.cuisine }}{% if m.diet %} ({{ m.diet }}){% endif %} | {{ m.area }} | Rs {{ m.cost|int }} for two | Rating {{ m.rating }}</div>
+                        <div class="chips">
+                            {% for reason in m.reasons %}<span class="chip">{{ reason }}</span>
+                            {% else %}<span class="chip none">Little in common</span>{% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p class="empty">No similar restaurants to show yet. Add more of this type, or set their Veg / Non-Veg.</p>
+                {% endfor %}
+
+                <a class="btn btn-outline" href="{{ url_for('restaurants') }}">Back to all restaurants</a>
+            </div>
+        </div>
+    </body>
+</html>

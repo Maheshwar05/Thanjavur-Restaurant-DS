@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>All Restaurants</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel">
+                <h2>All Thanjavur Restaurants</h2>
+                <p class="hint">Showing <b>{{ data|length }}</b> of <b>{{ total }}</b> restaurants</p>
+                {% if unset_diet %}
+                <div class="alert alert-info">{{ unset_diet }} restaurant(s) have no Veg / Non-Veg set.
+                    <a href="{{ url_for('set_diet') }}"><b>Set them all at once</b></a></div>
+                {% endif %}
+
+                <form method="GET" action="{{ url_for('restaurants') }}" class="filters">
+                    <input type="text" name="q" value="{{ f.q }}" placeholder="Search name, specialty, address">
+                    <select name="area">
+                        <option value="">All areas</option>
+                        {% for a in areas %}<option value="{{ a }}" {% if a == f.area %}selected{% endif %}>{{ a }}</option>{% endfor %}
+                    </select>
+                    <select name="cuisine">
+                        <option value="">All cuisines</option>
+                        {% for c in cuisines %}<option value="{{ c }}" {% if c == f.cuisine %}selected{% endif %}>{{ c }}</option>{% endfor %}
+                    </select>
+                    <select name="diet">
+                        <option value="">Any diet</option>
+                        {% for d in diets %}<option value="{{ d }}" {% if d == f.diet %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                    </select>
+                    <input type="number" name="max_cost" min="0" value="{{ f.max_cost }}" placeholder="Max cost">
+                    <input type="number" name="min_rating" min="0" max="5" step="0.1" value="{{ f.min_rating }}" placeholder="Min rating">
+                    <select name="sort">
+                        {% for key, option in sort_options.items() %}<option value="{{ key }}" {% if key == f.sort %}selected{% endif %}>{{ option[0] }}</option>{% endfor %}
+                    </select>
+                    <button type="submit" class="btn">Search</button>
+                    <a class="btn btn-outline" href="{{ url_for('restaurants') }}">Reset</a>
+                </form>
+                <p class="hint">Click <b>Edit</b> on a row, change only what you need, then click <b>Save</b>.
+                    Values in <span class="legacy">red</span> are not in the standard list: edit the row and choose the right area, cuisine or Veg / Non-Veg.</p>
+
+                <div class="table-wrap">
+                    <table class="data">
+                        <tr>
+                            <th>Name</th>
+                            <th>Address</th>
+                            <th>Area</th>
+                            <th>Cuisine</th>
+                            <th>Diet</th>
+                            <th>Specialty</th>
+                            <th>Cost for two</th>
+                            <th>Rating</th>
+                            <th>Review</th>
+                            <th>Action</th>
+                        </tr>
+                        {% for r in data %}
+                        <tr>
+                            <td><span class="view">{{ r[1] }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="text" name="name" value="{{ r[1] }}" required></td>
+                            <td><span class="view">{{ r[2] }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="text" name="address" value="{{ r[2] }}" required></td>
+                            <td><span class="view{% if r[3] not in areas %} legacy{% endif %}">{{ r[3] }}</span>
+                                <select class="edit" form="f{{ r[0] }}" name="area">
+                                    {% if r[3] not in areas %}<option value="" selected>Fix: {{ r[3] }}</option>{% endif %}
+                                    {% for a in areas %}<option value="{{ a }}" {% if a == r[3] %}selected{% endif %}>{{ a }}</option>{% endfor %}
+                                </select></td>
+                            <td><span class="view{% if r[4] not in cuisines %} legacy{% endif %}">{{ r[4] }}</span>
+                                <select class="edit" form="f{{ r[0] }}" name="cuisine">
+                                    {% if r[4] not in cuisines %}<option value="" selected>Fix: {{ r[4] }}</option>{% endif %}
+                                    {% for c in cuisines %}<option value="{{ c }}" {% if c == r[4] %}selected{% endif %}>{{ c }}</option>{% endfor %}
+                                </select></td>
+                            <td><span class="view{% if r[9] not in diets %} legacy{% endif %}">{{ r[9] if r[9] else 'Not set' }}</span>
+                                <select class="edit" form="f{{ r[0] }}" name="diet">
+                                    {% if r[9] not in diets %}<option value="" selected>Fix: set Veg / Non-Veg</option>{% endif %}
+                                    {% for d in diets %}<option value="{{ d }}" {% if d == r[9] %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                                </select></td>
+                            <td><span class="view">{{ r[5] }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="text" name="specialty" value="{{ r[5] }}"></td>
+                            <td><span class="view">Rs {{ r[6]|int }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="number" name="cost" min="0" value="{{ r[6] }}" required></td>
+                            <td><span class="view badge {% if r[7] >= 4 %}good{% elif r[7] >= 3.5 %}ok{% else %}low{% endif %}">{{ r[7] }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="number" name="rating" min="0" max="5" step="0.1" value="{{ r[7] }}" required></td>
+                            <td><span class="view">{{ r[8] }}</span>
+                                <input class="edit" form="f{{ r[0] }}" type="text" name="review" value="{{ r[8] }}"></td>
+                            <td class="actions-cell">
+                                <button type="button" class="btn btn-sm btn-outline start-edit" onclick="this.closest('tr').classList.add('editing')">Edit</button>
+                                <a class="btn btn-sm btn-outline start-edit" href="{{ url_for('similar', id=r[0]) }}">Similar</a>
+                                <form id="f{{ r[0] }}" method="POST" action="{{ url_for('edit', id=r[0]) }}">
+                                    <button type="submit" class="btn btn-sm save">Save</button>
+                                </form>
+                                <button type="button" class="btn btn-sm btn-outline save" onclick="location.reload()">Cancel</button>
+                                <form method="POST" action="{{ url_for('delete', id=r[0]) }}"
+                                      onsubmit="return confirm('Delete this restaurant?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="10" class="empty">No restaurants match. Try a different search, or click Reset.</td></tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

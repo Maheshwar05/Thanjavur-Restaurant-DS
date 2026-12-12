@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Area Report</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+                <a href="{{ url_for('best') }}">Find Best</a>
+                <a href="{{ url_for('area_report') }}">Area report</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel">
+                <h2>Area Report</h2>
+                <p class="hint">How good are the restaurants in each area?
+                    <b>Good</b> = rating above {{ good_above }}, <b>Average</b> = above {{ poor_up_to }} up to {{ good_above }},
+                    <b>Poor</b> = {{ poor_up_to }} or below. Restaurants with no known rating are not counted.</p>
+
+                <form method="GET" action="{{ url_for('area_report') }}" class="area-form">
+                    <select name="area">
+                        <option value="">Compare all areas</option>
+                        {% for s in summaries %}<option value="{{ s.area }}" {% if s.area == area %}selected{% endif %}>{{ s.area }}</option>{% endfor %}
+                    </select>
+                    <button type="submit" class="btn">Show report</button>
+                </form>
+
+                {% if area and not selected %}
+                    <div class="alert alert-error">No restaurants found in "{{ area }}".</div>
+                {% endif %}
+
+                {% if selected %}
+                <h3 class="area-title">{{ selected.area }}</h3>
+                {% if selected.rated %}
+                <div class="stackbar">
+                    {% for c in ['Good', 'Average', 'Poor'] %}
+                        {% if selected.percent[c] %}
+                        <div class="seg {{ c|lower }}" data-w="{{ selected.percent[c] }}">{% if selected.percent[c] >= 8 %}{{ selected.percent[c] }}%{% endif %}</div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% for c in ['Good', 'Average', 'Poor'] %}
+                <div class="legend-row"><span class="dot {{ c|lower }}"></span><b>{{ selected.percent[c] }}% {{ c }}</b>
+                    ({{ selected.counts[c] }} of {{ selected.rated }})
+                    {% if selected.members[c] %}: {% for m in selected.members[c] %}<a href="{{ url_for('similar', id=m.id) }}">{{ m.name }}</a> ({{ m.rating }}){% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-info">None of the {{ selected.total }} restaurants here has a known rating yet.</div>
+                {% endif %}
+
+                <div class="stat-row">
+                    <div class="stat"><div class="num">{{ selected.total }}</div><div class="lbl">restaurants</div></div>
+                    <div class="stat"><div class="num">{{ selected.avg_rating if selected.avg_rating is not none else '-' }}</div><div class="lbl">average rating</div></div>
+                    <div class="stat"><div class="num">Rs {{ selected.avg_cost }}</div><div class="lbl">average cost for two</div></div>
+                    <div class="stat"><div class="num">{{ selected.diets['Veg'] }} / {{ selected.diets['Non-Veg'] }}</div><div class="lbl">Veg / Non-Veg{% if selected.diets['Not set'] %} ({{ selected.diets['Not set'] }} not set){% endif %}</div></div>
+                </div>
+                <p><b>Cuisines here:</b> {% for c, n in selected.cuisines %}{{ c }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+                {% if selected.unknown %}<p class="hint">{{ selected.unknown }} restaurant(s) have no known rating and are not in the percentages.</p>{% endif %}
+                <hr style="margin: 22px 0;">
+                {% endif %}
+
+                <h3 class="area-title">All areas compared</h3>
+                {% if summaries %}
+                <div class="table-wrap">
+                    <table class="data">
+                        <tr><th>Area</th><th>Restaurants</th><th>Good / Average / Poor</th><th>% Good</th><th>Avg rating</th><th>Avg cost</th></tr>
+                        {% for s in summaries %}
+                        <tr>
+                            <td><a href="{{ url_for('area_report', area=s.area) }}"><b>{{ s.area }}</b></a></td>
+                            <td>{{ s.total }}</td>
+                            <td>
+                                {% if s.rated %}
+                                <div class="stackbar small">
+                                    {% for c in ['Good', 'Average', 'Poor'] %}{% if s.percent[c] %}<div class="seg {{ c|lower }}" data-w="{{ s.percent[c] }}"></div>{% endif %}{% endfor %}
+                                </div>
+                                <small>{{ s.percent['Good'] }}% / {{ s.percent['Average'] }}% / {{ s.percent['Poor'] }}%</small>
+                                {% else %}-{% endif %}
+                            </td>
+                            <td>{{ s.percent['Good'] }}%</td>
+                            <td>{{ s.avg_rating if s.avg_rating is not none else '-' }}</td>
+                            <td>Rs {{ s.avg_cost }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">No restaurants yet. Add some first.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <script>
+            // The bar widths are stored in data-w (a plain number). This sets the real CSS width.
+            document.querySelectorAll('[data-w]').forEach(function (el) {
+                el.style.width = el.dataset.w + '%';
+            });
+        </script>
+    </body>
+</html>

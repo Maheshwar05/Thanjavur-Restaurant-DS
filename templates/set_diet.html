@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Set Veg / Non-Veg</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel">
+                <h2>Set Veg / Non-Veg</h2>
+                <p class="hint">Choose <b>Veg</b> or <b>Non-Veg</b> for each restaurant, then click <b>Save all</b> once.
+                    Restaurants you leave blank stay "Not set". <b>Non-Veg</b> means the place serves non-veg (it may serve veg also).</p>
+
+                {% if saved %}<div class="alert alert-success">Saved {{ saved }} restaurant(s).</div>{% endif %}
+
+                {% if rows %}
+                <form method="POST">
+                    <div class="table-wrap">
+                        <table class="data">
+                            <tr><th>Name</th><th>Cuisine</th><th>Specialty</th><th>Area</th><th>Veg / Non-Veg</th></tr>
+                            {% for r in rows %}
+                            <tr>
+                                <td>{{ r[1] }}</td>
+                                <td>{{ r[2] }}</td>
+                                <td>{{ r[3] }}</td>
+                                <td>{{ r[4] }}</td>
+                                <td class="radios">
+                                    {% for d in diets %}
+                                    <label><input type="radio" name="diet_{{ r[0] }}" value="{{ d }}"> {{ d }}</label>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                    <p><button type="submit" class="btn">Save all</button>
+                       <a class="btn btn-outline" href="{{ url_for('restaurants') }}">Back to all restaurants</a></p>
+                </form>
+                {% else %}
+                <div class="alert alert-success">All restaurants have Veg / Non-Veg set.</div>
+                <a class="btn" href="{{ url_for('restaurants') }}">Back to all restaurants</a>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>

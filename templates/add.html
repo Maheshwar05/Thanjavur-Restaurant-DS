@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Add Restaurant</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel narrow">
+                <h2>Add a Restaurant</h2>
+                <p class="hint">Restaurants saved so far: <b>{{ total }}</b></p>
+
+                {% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+                {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+                <form method="POST">
+                    <div class="field">
+                        <label>Restaurant Name</label>
+                        <input type="text" name="name" placeholder="Enter restaurant name" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label>Address</label>
+                        <input type="text" name="address" placeholder="Enter address" required>
+                    </div>
+                    <div class="row2">
+                        <div class="field">
+                            <label>Area</label>
+                            <select name="area" required>
+                                <option value="">-- choose area --</option>
+                                {% for a in areas %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Cuisine</label>
+                            <select name="cuisine" required>
+                                <option value="">-- choose cuisine --</option>
+                                {% for c in cuisines %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Veg / Non-Veg</label>
+                        <select name="diet" required>
+                            <option value="">-- choose --</option>
+                            {% for d in diets %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Specialty (optional)</label>
+                        <input type="text" name="specialty" placeholder="e.g. garlic podi dosa">
+                    </div>
+                    <div class="row2">
+                        <div class="field">
+                            <label>Cost for two (Rs)</label>
+                            <input type="number" name="cost" min="0" placeholder="e.g. 400" required>
+                        </div>
+                        <div class="field">
+                            <label>Rating (0 to 5)</label>
+                            <input type="number" name="rating" min="0" max="5" step="0.1" placeholder="e.g. 4.2" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Review</label>
+                        <textarea name="review" rows="4" placeholder="Write a short review in your own words"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Save and add next</button>
+                    <a class="btn btn-outline" href="{{ url_for('restaurants') }}">See all restaurants</a>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

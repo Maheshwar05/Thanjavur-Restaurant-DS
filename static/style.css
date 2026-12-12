@@ -1,0 +1,270 @@
+/* Home page styles (scoped to body.home so other pages are not affected) */
+body.home {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a3c, #e8453c);
+    color: #333;
+}
+
+.home .card {
+    background: #fff;
+    width: 90%;
+    max-width: 440px;
+    padding: 40px 32px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.home h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    color: #c0392b;
+}
+
+.home .subtitle {
+    margin: 0 0 28px;
+    color: #777;
+    font-size: 15px;
+}
+
+.home .message {
+    background: #e6f7ec;
+    color: #1e7e43;
+    border: 1px solid #b7e4c7;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+
+.home .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.home .btn {
+    display: block;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.home .btn-primary {
+    background: #e8453c;
+    color: #fff;
+}
+
+.home .btn-secondary {
+    background: #fff;
+    color: #e8453c;
+    border: 2px solid #e8453c;
+}
+
+
+/* ===================== Add page and Restaurants page (body.page) ===================== */
+body.page {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fff4ec;
+    color: #333;
+}
+
+.page .topbar {
+    background: linear-gradient(135deg, #ff9a3c, #e8453c);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.page .topbar .brand { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; }
+.page .topbar nav a { color: #fff; text-decoration: none; font-weight: 600; margin-left: 18px; }
+.page .topbar nav a:hover { text-decoration: underline; }
+
+.page .container { max-width: 1400px; margin: 26px auto; padding: 0 16px; }
+.page .panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+.page .panel.narrow { max-width: 640px; margin: 0 auto; }
+.page h2 { margin: 0 0 6px; color: #c0392b; }
+.page .hint { color: #777; font-size: 14px; margin: 0 0 18px; }
+
+/* alerts */
+.page .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 15px; }
+.page .alert-success { background: #e6f7ec; color: #1e7e43; border: 1px solid #b7e4c7; }
+.page .alert-info { background: #eef5ff; color: #1d4f91; border: 1px solid #c9dcf5; }
+.page .alert-error { background: #fdecea; color: #b42318; border: 1px solid #f5c2bd; }
+
+/* form */
+.page .field { margin-bottom: 16px; }
+.page .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+.page .field input,
+.page .field select,
+.page .field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+}
+.page .field input:focus,
+.page .field select:focus,
+.page .field textarea:focus {
+    outline: none;
+    border-color: #e8453c;
+    box-shadow: 0 0 0 3px rgba(232, 69, 60, 0.15);
+}
+.page .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* buttons */
+.page .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    background: #e8453c;
+    color: #fff;
+}
+.page .btn:hover { background: #cf3a32; }
+.page .btn-sm { padding: 6px 12px; font-size: 13px; }
+.page .btn-outline { background: #fff; color: #e8453c; border: 1.5px solid #e8453c; }
+.page .btn-outline:hover { background: #fdecea; }
+.page .btn-danger { background: #fff; color: #b42318; border: 1.5px solid #b42318; }
+.page .btn-danger:hover { background: #fdecea; }
+
+/* search and filter bar */
+.page .filters {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.1fr 1fr 1fr 1.2fr auto auto;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+.page .filters input, .page .filters select {
+    width: 100%; box-sizing: border-box; padding: 9px 10px;
+    border: 1px solid #d5d5d5; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff;
+}
+.page .filters input:focus, .page .filters select:focus {
+    outline: none; border-color: #e8453c; box-shadow: 0 0 0 3px rgba(232, 69, 60, 0.15);
+}
+@media (max-width: 1000px) { .page .filters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .page .filters { grid-template-columns: 1fr; } }
+
+/* table */
+.page .table-wrap { overflow-x: auto; }
+.page table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+.page table.data th {
+    background: #e8453c; color: #fff; text-align: left;
+    padding: 10px 12px; white-space: nowrap;
+}
+.page table.data td { padding: 10px 12px; border-bottom: 1px solid #f0e4dc; vertical-align: top; }
+.page table.data tr:nth-child(even) td { background: #fff8f3; }
+.page table.data tr:hover td { background: #ffeee2; }
+.page table.data th:last-child { position: sticky; right: 0; background: #e8453c; }
+.page .actions-cell {
+    white-space: nowrap;
+    position: sticky;            /* Save / Cancel stay visible even when the row is wide */
+    right: 0;
+    background: #fff;
+    box-shadow: -6px 0 8px -6px rgba(0, 0, 0, 0.18);
+}
+.page .actions-cell form { display: inline; }
+
+/* keep long text columns readable; the table scrolls sideways instead of squeezing them */
+.page table.data th:nth-child(2), .page table.data td:nth-child(2) { min-width: 170px; }
+.page table.data th:nth-child(9), .page table.data td:nth-child(9) { min-width: 220px; }
+
+/* rating badge */
+.page .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.page .badge.good { background: #e6f7ec; color: #1e7e43; }
+.page .badge.ok { background: #fff4d6; color: #8a6100; }
+.page .badge.low { background: #fdecea; color: #b42318; }
+
+/* inline edit (Edit button turns that row into input boxes) */
+.page .edit { display: none; width: 100%; box-sizing: border-box; min-width: 90px; font-size: 13px;
+              padding: 5px 6px; border: 1px solid #d5d5d5; border-radius: 6px; font-family: inherit; }
+.page tr.editing .edit { display: inline-block; }
+.page tr.editing .view { display: none; }
+.page .save { display: none; }
+.page tr.editing .save { display: inline-block; }
+.page tr.editing .start-edit { display: none; }
+.page .legacy { color: #c0392b; font-weight: 600; }
+.page .empty { text-align: center; color: #777; padding: 30px 0; }
+
+@media (max-width: 600px) {
+    .page .row2 { grid-template-columns: 1fr; }
+    .page .panel { padding: 18px; }
+}
+
+
+/* ===================== Similar restaurants page ===================== */
+.page .picked { background: #fff4ec; border: 1px solid #f5d5c0; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; }
+.page .picked b { color: #c0392b; }
+.page .match { border: 1px solid #f0e4dc; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; display: flex; gap: 18px; align-items: flex-start; }
+.page .match .score { min-width: 64px; text-align: center; }
+.page .match .score .pct { font-size: 22px; font-weight: 700; color: #e8453c; }
+.page .match .score .label { font-size: 12px; color: #777; }
+.page .match h3 { margin: 0 0 4px; font-size: 18px; }
+.page .match .meta { color: #666; font-size: 14px; margin-bottom: 8px; }
+.page .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.page .chip { background: #fff4ec; color: #a8321c; border: 1px solid #f5d5c0; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+.page .chip.none { background: #f4f4f4; color: #777; border-color: #e5e5e5; }
+
+.page td.radios label { margin-right: 18px; white-space: nowrap; cursor: pointer; }
+
+
+/* ===================== Restaurant groups page ===================== */
+.page .group-card { border: 1px solid #f0e4dc; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+.page .group-card h3 { margin: 0 0 6px; color: #c0392b; font-size: 19px; }
+.page .group-stats { color: #555; font-size: 14px; margin-bottom: 10px; }
+.page .group-members { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.page .group-members a { text-decoration: none; }
+
+
+/* ===================== Best restaurants page ===================== */
+.page .best-filters { grid-template-columns: 1.4fr 1fr 1fr auto; }
+.page .area-title { margin: 22px 0 10px; color: #c0392b; font-size: 18px; }
+@media (max-width: 600px) { .page .best-filters { grid-template-columns: 1fr; } }
+
+
+/* ===================== Area report page ===================== */
+.page .stackbar { display: flex; height: 36px; border-radius: 8px; overflow: hidden; background: #eee; }
+.page .stackbar.small { height: 16px; border-radius: 5px; min-width: 160px; }
+.page .seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; overflow: hidden; }
+.page .seg.good { background: #2e9e5b; }
+.page .seg.average { background: #e6b422; color: #4a3a00; }
+.page .seg.poor { background: #d9534f; }
+.page .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.page .dot.good { background: #2e9e5b; } .page .dot.average { background: #e6b422; } .page .dot.poor { background: #d9534f; }
+.page .legend-row { margin: 14px 0 4px; font-size: 15px; }
+.page .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.page .stat { flex: 1 1 140px; background: #fff4ec; border: 1px solid #f5d5c0; border-radius: 10px; padding: 12px 14px; }
+.page .stat .num { font-size: 22px; font-weight: 700; color: #c0392b; }
+.page .stat .lbl { font-size: 12.5px; color: #666; }
+.page .area-form { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.page .area-form select { padding: 9px 10px; border: 1px solid #d5d5d5; border-radius: 8px; font-size: 14px; min-width: 240px; }

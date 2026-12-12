@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Thanjavur Restaurants: Flask and SQLite</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="home">
+        <main class="card">
+            <h1>Thanjavur Restaurants</h1>
+            <p class="subtitle">Built with Flask and SQLite</p>
+
+            {% if message %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+
+            <div class="actions">
+                <a class="btn btn-primary" href="{{ url_for('add') }}">Add a restaurant</a>
+                <a class="btn btn-secondary" href="{{ url_for('restaurants') }}">See all restaurants</a>
+                <a class="btn btn-secondary" href="{{ url_for('groups') }}">Restaurant groups</a>
+                <a class="btn btn-secondary" href="{{ url_for('best') }}">Find best restaurant</a>
+                <a class="btn btn-secondary" href="{{ url_for('area_report') }}">Area report</a>
+            </div>
+        </main>
+    </body>
+</html>

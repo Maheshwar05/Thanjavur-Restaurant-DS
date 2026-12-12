@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Restaurant Groups</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+                <a href="{{ url_for('groups') }}">Groups</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel">
+                <h2>Restaurant Groups</h2>
+                {% if found %}
+                <p class="hint">K-Means clustering (machine learning) put the <b>{{ found.total }}</b> restaurants into
+                    <b>{{ found.k }}</b> groups using cost, cuisine, Veg / Non-Veg, rating and area.
+                    The number of groups was chosen automatically. Silhouette score: <b>{{ found.silhouette }}</b>
+                    (from -1 to 1, higher means cleaner groups). Groups are recalculated when you add or edit restaurants.</p>
+
+                {% for g in found.groups %}
+                <div class="group-card">
+                    <h3>{{ g.label }}</h3>
+                    <div class="group-stats">
+                        {{ g.size }} restaurants | average cost Rs {{ g.avg_cost }} | average rating {{ g.avg_rating }}<br/>
+                        Cuisines: {% for c, n in g.cuisines %}{{ c }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}<br/>
+                        Food type: {% for d, n in g.diets.items() %}{{ d }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}
+                    </div>
+                    <ul class="group-members">
+                        {% for m in g.members %}
+                        <li><a class="chip" href="{{ url_for('similar', id=m.id) }}">{{ m.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-info">Groups need at least 8 restaurants. Add more restaurants and come back.</div>
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Best Restaurants</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+                <a href="{{ url_for('best') }}">Best</a>
+                <a href="{{ url_for('groups') }}">Groups</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel narrow">
+                <h2>Best Restaurants</h2>
+                <p class="hint">Ranked by rating. Same rating: the cheaper one comes first.
+                    Choose an area for its top 5, or leave it empty to see the best one in every area.</p>
+
+                <form method="GET" action="{{ url_for('best') }}" class="filters best-filters">
+                    <select name="area">
+                        <option value="">Every area (top 1 each)</option>
+                        {% for a in areas %}<option value="{{ a }}" {% if a == f.area %}selected{% endif %}>{{ a }}</option>{% endfor %}
+                    </select>
+                    <select name="cuisine">
+                        <option value="">All cuisines</option>
+                        {% for c in cuisines %}<option value="{{ c }}" {% if c == f.cuisine %}selected{% endif %}>{{ c }}</option>{% endfor %}
+                    </select>
+                    <select name="diet">
+                        <option value="">Any diet</option>
+                        {% for d in diets %}<option value="{{ d }}" {% if d == f.diet %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                    </select>
+                    <button type="submit" class="btn">Show</button>
+                </form>
+
+                {% for area, rows in sections %}
+                    <h3 class="area-title">{% if single_area %}Top {{ rows|length }} in {{ area }}{% else %}Best in {{ area }}{% endif %}</h3>
+                    {% for r in rows %}
+                    <div class="match">
+                        <div class="score">
+                            <div class="pct">#{{ loop.index }}</div>
+                            <div class="label">rank</div>
+                        </div>
+                        <div>
+                            <h3>{{ r[1] }}</h3>
+                            <div class="meta">
+                                <span class="badge {% if r[8] >= 4 %}good{% elif r[8] >= 3.5 %}ok{% else %}low{% endif %}">{{ r[8] }}</span>
+                                {{ r[4] }}{% if r[5] %} ({{ r[5] }}){% endif %} | Rs {{ r[7]|int }} for two
+                                {% if r[6] %}| Known for: {{ r[6] }}{% endif %}
+                            </div>
+                            <div class="meta">{{ r[2] }}</div>
+                            <div class="chips">
+                                <a class="chip" href="{{ url_for('similar', id=r[0]) }}">See similar restaurants</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-info">No restaurant matches. Try another area, cuisine or diet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </body>
+</html><!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Find Best Restaurant</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body class="page">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Thanjavur Restaurants</a>
+            <nav>
+                <a href="{{ url_for('add') }}">Add</a>
+                <a href="{{ url_for('restaurants') }}">All restaurants</a>
+                <a href="{{ url_for('best') }}">Find Best</a>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="panel narrow">
+                <h2>Find the Best Restaurant</h2>
+                <p class="hint">Choose an <b>Area</b>, <b>Veg / Non-Veg</b>, and optional <b>Category</b> to rank the top spots by rating and value.</p>
+
+                <form method="GET" action="{{ url_for('best') }}">
+                    <div class="row2">
+                        <div class="field">
+                            <label>Area</label>
+                            <select name="area" required>
+                                <option value="">-- choose area --</option>
+                                {% for a in areas %}
+                                <option value="{{ a }}" {% if a == selected_area %}selected{% endif %}>{{ a }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Veg / Non-Veg</label>
+                            <select name="diet" required>
+                                <option value="">-- choose --</option>
+                                {% for d in diets %}
+                                <option value="{{ d }}" {% if d == selected_diet %}selected{% endif %}>{{ d }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Category / Cuisine (Optional)</label>
+                        <select name="cuisine">
+                            <option value="">All Categories</option>
+                            {% for c in cuisines %}
+                            <option value="{{ c }}" {% if c == selected_cuisine %}selected{% endif %}>{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Show Best Restaurants</button>
+                </form>
+
+                {% if searched %}
+                    <hr style="margin: 20px 0;">
+                    <h3>Top Picks in {{ selected_area }} ({{ selected_diet }}{% if selected_cuisine %} • {{ selected_cuisine }}{% endif %})</h3>
+                    {% if unset_in_area %}
+                    <div class="alert alert-info">{{ unset_in_area }} restaurant(s) in {{ selected_area }} have no Veg / Non-Veg set, so they are not shown here.
+                        <a href="{{ url_for('set_diet') }}"><b>Set them</b></a></div>
+                    {% endif %}
+
+                    {% for r in top_list %}
+                    <div class="match">
+                        <div class="score">
+                            <div class="pct">#{{ r.rank }}</div>
+                            <div class="label">{{ r.best_score }} pts</div>
+                        </div>
+                        <div>
+                            <h3>{{ r.name }} {% if r.rank == 1 %}🏆{% endif %}</h3>
+                            <div class="meta">{{ r.cuisine }} | {{ r.address }} | Rs {{ r.cost|int }} for two | Rating {{ r.rating }}</div>
+                            {% if r.specialty %}<div class="hint">Specialty: <b>{{ r.specialty }}</b></div>{% endif %}
+                            <div style="margin-top: 8px;">
+                                <a class="btn btn-sm btn-outline" href="{{ url_for('similar', id=r.id) }}">Find Similar</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="empty">No {{ selected_diet }} restaurants found in {{ selected_area }}{% if selected_cuisine %} for {{ selected_cuisine }}{% endif %}. Try another category or add one!</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>
